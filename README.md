@@ -1,27 +1,236 @@
-<img width="1920" height="1080" alt="Screenshot 2026-04-17 132906" src="https://github.com/user-attachments/assets/5296e789-22ff-4ad4-9635-38672c924b28" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-17 133309" src="https://github.com/user-attachments/assets/ae9e8eb2-a4cd-4742-aecd-e4155073b454" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-17 133501" src="https://github.com/user-attachments/assets/cfa11912-2168-4adf-b238-71e68dbdee75" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-17 133539" src="https://github.com/user-attachments/assets/08afc337-3bbe-4d8f-9477-f1b5bdf7d090" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-17 133902" src="https://github.com/user-attachments/assets/066d8f5f-f6c4-43da-9e18-8ad25b4ccb00" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-17 134145" src="https://github.com/user-attachments/assets/f224ca0a-52f1-4ff4-af3c-b09c8a9ad560" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-17 134943" src="https://github.com/user-attachments/assets/45aa2cab-4872-4628-bbe1-3ef5c2c219c2" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-17 135103" src="https://github.com/user-attachments/assets/f3a6859a-7d81-488d-833d-3f5d031d0582" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-17 135234" src="https://github.com/user-attachments/assets/5706357d-c903-40c7-8dc2-51608339eda1" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-17 135308" src="https://github.com/user-attachments/assets/30db092f-9228-43d3-b080-6242d2fc0566" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-17 135327" src="https://github.com/user-attachments/assets/e9d939e2-92f5-455c-978a-ad86d0a3f84d" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-18 081836" src="https://github.com/user-attachments/assets/1aac3d89-53c2-49c9-8f2b-37faf30e23f5" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-18 090846" src="https://github.com/user-attachments/assets/93663c30-d9a5-424f-a96f-9cdd9c624675" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-18 093308" src="https://github.com/user-attachments/assets/a9a6d0a0-aebc-4457-9af2-5d90487f81c1" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-18 093631" src="https://github.com/user-attachments/assets/c38c09ed-025e-453b-9ca1-540a8a9a1381" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-18 094914" src="https://github.com/user-attachments/assets/3f474268-2a0a-419c-b072-0d9c912787b8" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-18 095229" src="https://github.com/user-attachments/assets/8c6a3273-2173-4135-a866-4c5e89451550" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-18 095333" src="https://github.com/user-attachments/assets/6e97be2d-64e3-4e70-babf-25fa117ff818" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-18 100139" src="https://github.com/user-attachments/assets/22089657-7db0-41fd-8bb6-c19620497a51" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-18 100302" src="https://github.com/user-attachments/assets/a2baaae4-7ac4-4812-9b61-f7dcf7c051ad" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-18 100551" src="https://github.com/user-attachments/assets/43cd1d60-916f-4114-bc7c-2767f65e3108" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-18 100859" src="https://github.com/user-attachments/assets/26f495fc-dcb5-49f4-8b47-0d2109b53c61" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-16 095611" src="https://github.com/user-attachments/assets/5b58a481-22be-4eed-a12a-51aa3dc70630" />
-<img width="1917" height="1057" alt="Screenshot 2026-04-16 103712" src="https://github.com/user-attachments/assets/49aa11e2-3572-4e9b-92c5-2c38e5c6e144" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-16 114018" src="https://github.com/user-attachments/assets/d98c7613-c458-4b10-8124-5a36a843f66d" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-17 131328" src="https://github.com/user-attachments/assets/f6fe9d59-2655-4d36-8053-b2cdc4a188c2" />
-<img width="1920" height="1080" alt="Screenshot 2026-04-17 132857" src="https://github.com/user-attachments/assets/ca991127-1745-48b7-bd7b-c6d74a3bc5fe" />
+# KQL Detection Queries – Microsoft Sentinel Lab
+
+This repo documents KQL queries I wrote and ran inside a personal Microsoft Sentinel workspace, connected to a Windows 10 VM running Sysmon and a Wazuh agent. The practice covers two areas: authentication threat detection using `SecurityEvent` logs, and endpoint visibility using `Sysmon` event data parsed from the `Event` table.
+
+**Environment:** Azure free trial – Log Analytics workspace `soc-lab-logs`  
+**Tables used:** `SecurityEvent`, `Event` (Sysmon via `Microsoft-Windows-Sysmon/Operational`)  
+**VM hostname visible in results:** `CORP-NET-Centra`
+
+> Free Azure accounts don't include tables like `DeviceLogonEvents`, `SignInLogs`, or `DeviceFileEvents` – those need Defender for Endpoint or Entra ID licensing. `SecurityEvent` is what most MSSPs and enterprise SOC teams work with for Windows authentication monitoring. The detection logic here transfers directly; only the table name changes.
+
+---
+
+## Part 1 – Authentication Threat Detection (SecurityEvent)
+
+### Query 1 – Targeted account filter
+
+When you suspect a specific account or IP is under attack, you filter directly instead of scanning everything. This query isolates all failed logon attempts for a single account and IP combination, giving you a focused timeline of the attack.
+
+```kql
+SecurityEvent
+| where EventID == 4625
+| where IpAddress != ""
+| where Account == "-\\ALMACEN"
+| project TimeGenerated, Account, AccountType, Activity, IpAddress
+```
+
+The results showed repeated EventID 4625 failures for account `\ALMACEN` originating from IP `190.6.32.112` – dozens of attempts within the same minute, which is characteristic of automated credential spraying.
+
+![Targeted account filter – ALMACEN account under attack from 190.6.32.112](https://github.com/user-attachments/assets/ca991127-1745-48b7-bd7b-c6d74a3bc5fe)
+
+---
+
+### Query 2 – Aggregation by account
+
+Filtering one account at a time doesn't scale. This query counts total failed logon attempts across all accounts and ranks them highest to lowest. In a real SOC, this is one of the first queries you run to identify which accounts are being targeted most heavily.
+
+```kql
+SecurityEvent
+| where EventID == 4625
+| summarize FailedAttempts = count() by Account
+| order by FailedAttempts desc
+```
+
+`Billing\Administrator` had 1019 failed attempts at the top of the list, followed by `\Administrator` at 911. The fact that Administrator accounts dominate the top of this list is consistent with automated brute-force tools that target common account names first.
+
+![Aggregation by account – Billing\Administrator leads with 1019 failures](https://github.com/user-attachments/assets/cfa11912-2168-4adf-b238-71e68dbdee75)
+
+---
+
+### IOC Investigation – IP reputation check
+
+After spotting a suspicious IP in the filtered results, the next SOC step is external verification. I took the attacker IP and ran it through two threat intelligence platforms.
+
+**VirusTotal:** `186.24.16.53` was flagged malicious by 9 out of 94 security vendors including Fortinet, CRDF, Cyble, and GreyNoise.
+
+<img width="1920" height="1080" alt="Screenshot 2026-04-17 135103" src="https://github.com/user-attachments/assets/d7bfcb22-1d8a-4b60-8af6-bf52907b1932" />
+
+**AbuseIPDB:** Same IP had been reported 105 times with 88% abuse confidence. Registered to TELEFONICA VENEZOLANA, C.A., Caracas, Venezuela.
+
+![AbuseIPDB result – 88% confidence, 105 reports, Venezuela origin](https://github.com/user-attachments/assets/5706357d-c903-40c7-8dc2-51608339eda1)
+
+This is the full L1 workflow: detect in SIEM → extract IOC → enrich externally → confirm malicious → escalate or block.
+
+---
+
+## Part 2 – Endpoint Visibility with Sysmon
+
+Sysmon logs don't get their own table in a free Azure workspace. They flow into the `Event` table and are accessible by filtering on `EventLog == "Microsoft-Windows-Sysmon/Operational"`. This is how you'd query them in many real environments too.
+
+Each Sysmon EventID covers a different type of activity. I queried four of them.
+
+---
+
+### Query 3 – Process creation (EventID 1) with parent-child relationship
+
+Sysmon EventID 1 fires every time a process starts. What makes this event valuable isn't just knowing *what* ran – it's knowing *what launched it*. The `ParentImage` column tells you the parent process, which is how analysts detect things like `powershell.exe` spawning `cmd.exe` or `calc.exe`, which is a classic sign of script-based execution or someone testing command injection.
+
+```kql
+Event
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 1
+| extend Parsed = parse_xml(EventData)
+| mv-expand DataItem = Parsed.DataItem
+| mv-expand EventDataInner = DataItem.EventData.Data
+| extend Name = tostring(EventDataInner["@Name"]),
+         Value = tostring(EventDataInner["#text"])
+| evaluate pivot(Name, any(Value))
+| summarize
+    Image = any(tostring(column_ifexists("Image",""))),
+    CommandLine = any(tostring(column_ifexists("CommandLine",""))),
+    ParentImage = any(tostring(column_ifexists("ParentImage",""))),
+    Hashes = any(tostring(column_ifexists("Hashes","")))
+  by TimeGenerated, Computer
+| sort by TimeGenerated desc
+```
+
+The results showed `powershell.exe` as a parent spawning `cmd.exe`, `calc.exe`, and `notepad.exe` – with full CommandLine arguments and MD5/SHA256/IMPHASH hashes visible for each process. Having both CommandLine and ParentImage in one view is how you build a process execution chain during an investigation.
+
+<img width="1920" height="1080" alt="Screenshot 2026-04-18 115736" src="https://github.com/user-attachments/assets/be61f447-5013-41cd-8cf6-258ea2d40c08" />
+
+---
+### Process distribution – top 10 by count (pie chart)**
+
+After pulling the raw process list, I rendered the top 10 most active processes as a pie chart. One process accounted for 96.93% of all EventID 1 activity, with `MoUsoCoreWorker.exe`, `MicrosoftEdgeUpdate.exe`, and `BfeToolWin8.exe` making up the remaining 3%. In a real environment, knowing which process dominates normal baseline activity helps you spot anomalies faster – anything not in that expected set becomes immediately suspicious.
+
+```kql
+Event
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 1
+| extend Parsed = parse_xml(EventData)
+| mv-expand DataItem = Parsed.DataItem
+| mv-expand EventDataInner = DataItem.EventData.Data
+| extend Name = tostring(EventDataInner["@Name"]),
+         Value = tostring(EventDataInner["#text"])
+| evaluate pivot(Name, any(Value))
+| extend Image = tostring(column_ifexists("Image",""))
+| summarize Count = count() by Image
+| top 10 by Count desc
+| render piechart 
+```
+
+<img width="1920" height="1080" alt="Screenshot 2026-04-18 115937" src="https://github.com/user-attachments/assets/6bffdb56-feb3-4a17-8aec-62a2d4e3e211" />
+
+---
+
+### Query 4 – Network connections (EventID 3) with time chart
+
+Sysmon EventID 3 logs every outbound network connection an endpoint makes. This query counts process creation events (EventID 3) per hour and renders a time chart, making spikes in network activity immediately visible.
+
+```kql
+Event
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 3
+| summarize Count = count() by bin(TimeGenerated, 1h)
+```
+
+The chart showed a sharp spike reaching over 1,500 connections in a single hour. In a real incident, that spike is the first thing you investigate.
+
+<img width="1920" height="1080" alt="Screenshot 2026-04-18 120311" src="https://github.com/user-attachments/assets/356fea09-90bc-46fb-9035-a119d151a009" />
+
+---
+
+### Query 4b – RDP connection detail
+
+Drilling into those EventID 3 network connections revealed `svchost.exe` repeatedly connecting to `10.0.0.4` on port `3389` – which is RDP. Seeing a system process making RDP connections internally is worth flagging, since it can indicate lateral movement or an RDP relay.
+
+```kql
+Event
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 3
+| extend Parsed = parse_xml(EventData)
+| mv-expand DataItem = Parsed.DataItem
+| mv-expand EventDataInner = DataItem.EventData.Data
+| extend Name = tostring(EventDataInner["@Name"]),
+         Value = tostring(EventDataInner["#text"])
+| evaluate pivot(Name, any(Value))
+| summarize
+    Image = any(tostring(column_ifexists("Image",""))),
+    DestinationIp = any(tostring(column_ifexists("DestinationIp",""))),
+    DestinationPort = any(tostring(column_ifexists("DestinationPort",""))),
+    Protocol = any(tostring(column_ifexists("Protocol","")))
+by TimeGenerated, Computer
+| where isnotempty(DestinationIp)
+| project TimeGenerated, Computer, Image, DestinationIp, DestinationPort, Protocol
+| sort by TimeGenerated desc
+```
+
+<img width="1920" height="1080" alt="Screenshot 2026-04-18 120758" src="https://github.com/user-attachments/assets/ed50be0d-dc16-4a97-bf14-5f19bc8b5f64" />
+
+---
+
+### Query 5 – DNS queries (EventID 22)
+
+Sysmon EventID 22 captures DNS lookups made by processes on the endpoint. Malware often uses DNS for C2 communication, making this event type useful for detecting unusual domains being queried. This query extracts the querying process and the DNS name being resolved.
+
+```kql
+Event
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 22
+| extend Parsed = parse_xml(EventData)
+| mv-expand DataItem = Parsed.DataItem
+| mv-expand EventDataInner = DataItem.EventData.Data
+| extend Name = tostring(EventDataInner["@Name"]),
+         Value = tostring(EventDataInner["#text"])
+| evaluate pivot(Name, any(Value))
+| summarize
+    Image = any(tostring(column_ifexists("Image",""))),
+    QueryName = any(tostring(column_ifexists("QueryName","")))
+by TimeGenerated, Computer
+| where isnotempty(QueryName)
+| project TimeGenerated, Image, QueryName
+| sort by TimeGenerated desc
+```
+
+Results showed `wbem`-related processes making DNS queries – Windows Management Instrumentation activity that is normal in isolation but worth tracking in context.
+
+<img width="1920" height="1080" alt="Screenshot 2026-04-18 121219" src="https://github.com/user-attachments/assets/73158910-7e48-4fd1-8646-1dd21b87a9f3" />
+
+---
+
+### Query 6 – File creation (EventID 11)
+
+Sysmon EventID 11 logs every file creation event. This is useful for catching malware dropping payloads, scripts being written to disk, or suspicious files appearing in temp directories. This query extracts the process that created the file and the file path.
+
+```kql
+Event
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 11
+| extend Parsed = parse_xml(EventData)
+| mv-expand DataItem = Parsed.DataItem
+| mv-expand EventDataInner = DataItem.EventData.Data
+| extend Name = tostring(EventDataInner["@Name"]),
+         Value = tostring(EventDataInner["#text"])
+| evaluate pivot(Name, any(Value))
+| summarize
+    Image = any(tostring(column_ifexists("Image",""))),
+    TargetFilename = any(tostring(column_ifexists("TargetFilename","")))
+by TimeGenerated, Computer
+| where isnotempty(TargetFilename)
+| project TimeGenerated, Image, TargetFilename
+| sort by TimeGenerated desc
+```
+
+Results showed `PSScriptPolicyTest` files being written to `C:\Windows\Temp` – PowerShell policy test files are normal, but temp directory writes are always worth a second look in a real environment.
+
+<img width="1920" height="1080" alt="Screenshot 2026-04-18 121401" src="https://github.com/user-attachments/assets/4b8e6526-4158-4c63-b9c3-f2d32cc74e84" />
+
+---
+
+## Table availability note
+
+This workspace contains: `SecurityEvent`, `SecurityAlert`, `SecurityIncident`, `ThreatIntelIndicators`, `Event`, `Heartbeat`, `InsightsMetrics`, `Watchlist`.
+
+`DeviceLogonEvents`, `DeviceFileEvents`, and `SignInLogs` require Defender for Endpoint or Entra ID licensing and are not available in a free Azure trial. The detection patterns and KQL operators used here are identical to what you would write against those tables in a licensed environment.
+
+---
